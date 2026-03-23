@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdullah Mahmood</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-card: rgba(17, 17, 17, 0.8);
+            --accent-cyan: #00d9ff;
+            --accent-purple: #a855f7;
+            --accent-green: #00ff88;
+            --accent-red: #ff0055;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .gradient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(ellipse at top, #1a0a2e 0%, #0a0a0a 50%, #000000 100%);
+            overflow: hidden;
+        }
+
+        .gradient-bg::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 217, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(0, 255, 136, 0.05) 0%, transparent 50%);
+            animation: gradientFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes gradientFloat {
+            0%, 100% { transform: translate(0%, 0%) rotate(0deg); }
+            33% { transform: translate(5%, -5%) rotate(120deg); }
+            66% { transform: translate(-3%, 3%) rotate(240deg); }
+        }
+         .matrix-bg .gradient-bg {
+    pointer-events: none;
+}
+.btn-primary {
+    position: relative;
+    z-index: 10;
+}
+
+        /* Matrix rain effect */
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.03;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 20px 60px rgba(0, 217, 255, 0.3), 0 0 30px rgba(0, 217, 255, 0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            color: white;
+            padding: 12px 32px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 217, 255, 0.5), 0 0 20px rgba(168, 85, 247, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero .tagline {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px) scale(1.08) rotate(2deg);
+            border-color: var(--accent-purple);
+            box-shadow: 0 15px 40px rgba(168, 85, 247, 0.4), 0 0 25px rgba(0, 217, 255, 0.2);
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .skill-card:hover::before {
+            left: 100%;
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent-cyan), var(--accent-purple));
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -44px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            border: 3px solid var(--bg-primary);
+            box-shadow: 0 0 20px var(--accent-cyan);
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.08) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .project-card:hover::after {
+            opacity: 1;
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 20px 60px rgba(0, 217, 255, 0.4), 0 0 40px rgba(168, 85, 247, 0.2);
+        }
+
+        .tech-tag {
+            display: inline-block;
+            background: rgba(0, 217, 255, 0.1);
+            color: var(--accent-cyan);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin: 4px;
+            border: 1px solid rgba(0, 217, 255, 0.3);
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+        }
+
+        .social-link:hover {
+            transform: scale(1.1) rotate(5deg);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.4);
+        }
+
+        .blog-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-purple);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.3);
+        }
+
+        .kuse-branding {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 3rem;
+            padding: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .kuse-branding:hover {
+            color: var(--accent-cyan);
+            transform: scale(1.05);
+        }
+
+        .kuse-branding svg {
+            height: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 60px 20px;
+            }
+
+            .hero {
+                padding: 20px;
+            }
+
+            .timeline {
+                padding-left: 30px;
+            }
+
+            .timeline-item::before {
+                left: -34px;
+            }
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        /* Cyber security themed elements */
+        .cyber-text {
+            font-family: 'Courier New', monospace;
+            color: var(--accent-green);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .glitch {
+            position: relative;
+            animation: glitch 3s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 90%, 100% { transform: translate(0); }
+            92% { transform: translate(-2px, 2px); }
+            94% { transform: translate(2px, -2px); }
+            96% { transform: translate(-2px, -2px); }
+            98% { transform: translate(2px, 2px); }
+        }
+
+        /* Code block styling */
+        .code-block {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--accent-green);
+            border-left: 4px solid var(--accent-green);
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            color: var(--accent-green);
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .code-block::before {
+            content: '> ';
+            color: var(--accent-cyan);
+        }
+
+        /* Typing animation */
+        .typing-animation {
+            overflow: hidden;
+            border-right: 2px solid var(--accent-cyan);
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+            display: inline-block;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: var(--accent-cyan); }
+        }
+
+        /* Learning path card */
+        .learning-card {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.05), rgba(0, 217, 255, 0.05));
+            border: 1px solid var(--accent-green);
+            border-radius: 12px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .learning-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .learning-card:hover::before {
+            left: 100%;
+        }
+
+        .learning-card:hover {
+            transform: translateX(10px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 10px 40px rgba(0, 255, 136, 0.3);
+        }
+
+        /* Progress bar */
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-green));
+            border-radius: 10px;
+            position: relative;
+            transition: width 1s ease;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Stat counter */
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple), var(--accent-green));
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .stat-card:hover::before {
+            transform: translateX(0);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.3);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Floating animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Pulse animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Tech badge styling */
+        .tech-badge {
+            background: rgba(0, 217, 255, 0.05);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-badge::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .tech-badge:hover::before {
+            left: 100%;
+        }
+
+        .tech-badge:hover {
+            transform: translateY(-5px) scale(1.05);
+            border-color: var(--accent-cyan);
+            background: rgba(0, 217, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.2);
+        }
+
+        /* Challenge card styling */
+        .challenge-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .challenge-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-green));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .challenge-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .challenge-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 20px 50px rgba(0, 217, 255, 0.3);
+        }
+
+        /* Sprint item styling */
+        .sprint-item {
+            padding: 1.5rem;
+            background: rgba(0, 217, 255, 0.03);
+            border: 1px solid rgba(0, 217, 255, 0.15);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sprint-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 30px 30px 0;
+            border-color: transparent var(--accent-green) transparent transparent;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .sprint-item:hover::after {
+            opacity: 0.3;
+        }
+
+        .sprint-item:hover {
+            transform: translateX(5px);
+            background: rgba(0, 217, 255, 0.08);
+            border-color: var(--accent-cyan);
+        }
+
+        /* Build card styling */
+        .build-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .build-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s, transform 0.5s;
+        }
+
+        .build-card:hover::before {
+            opacity: 1;
+            transform: rotate(45deg);
+        }
+
+        .build-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: var(--accent-purple);
+            box-shadow: 0 20px 60px rgba(168, 85, 247, 0.3);
+        }
+
+        .build-header {
+            flex: 0;
+        }
+
+        .build-status {
+            margin-top: auto;
+        }
+
+        /* Mini tag styling */
+        .mini-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            background: rgba(0, 217, 255, 0.1);
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent-cyan);
+        }
+    </style>
+</head>
+<body>
+    <div class="gradient-bg"></div>
+    <canvas class="matrix-bg" id="matrix"></canvas>
+
+    <!-- Hero Section -->
+    <section class="hero section visible">
+        <h1><span class="gradient-text glitch">Abdullah Mahmood</span></h1>
+        <p class="tagline gradient-text">Full-Stack Developer & Cybersecurity Enthusiast</p>
+        <p class="subtitle">19-year-old CS student from Pakistan | Building secure web applications & exploring the world of cybersecurity</p>
+        <a href="#about" class="btn-primary">Explore My Work</a>
+        
+        <div class="scroll-indicator">
+            <svg width="30" height="50" viewBox="0 0 30 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="1" y="1" width="28" height="48" rx="14" stroke="currentColor" stroke-width="2"/>
+                <circle cx="15" cy="15" r="4" fill="currentColor">
+                    <animate attributeName="cy" values="15;30;15" dur="2s" repeatCount="indefinite"/>
+                </circle>
+            </svg>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="section">
+        <h2 style="font-size: 3rem; font-weight: 700; margin-bottom: 3rem; text-align: center;">
+            About <span class="gradient-text">Me</span>
+        </h2>
+        
+        <div class="glass-card" style="max-width: 900px; margin: 0 auto;">
+            <div style="display: flex; flex-direction: column; md:flex-direction: row; gap: 2rem; align-items: center;">
+                <div style="flex-shrink: 0;">
+                    <div style="width: 200px; height: 200px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple)); display: flex; align-items: center; justify-content: center; font-size: 4rem;">
+                        👨‍💻
+                    </div>
+                </div>
+                <div style="flex: 1;">
+                    <h3 style="font-size: 1.8rem; font-weight: 600; margin-bottom: 1rem;">Hello! I'm a Developer & Security Explorer</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem;">
+                        At 19, I'm pursuing my Bachelor's in Computer Science while diving deep into web development and cybersecurity. My journey started with building websites and has evolved into a passion for creating secure, scalable applications and understanding how systems can be protected.
+                    </p>
+                    <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem;">
+                        I specialize in full-stack development with Django, JavaScript, and modern web technologies. Currently, I'm expanding my expertise into cybersecurity—learning about penetration testing, network security, and ethical hacking to build more secure applications from the ground up.
+                    </p>
+                
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+        <h2 style="font-size: 3rem; font-weight: 700; margin-bottom: 3rem; text-align: center;">
+            My <span class="gradient-text">Skills</span>
+        </h2>
+
+        <div>
+            <h3 style="font-size: 2rem; font-weight: 600; margin-bottom: 2rem; text-align: center; color: var(--accent-cyan);">
+                💻 Technical Skills
+            </h3>
+            <div class="grid-3">
+                <div class="skill-card">
+                    <div class="skill-icon">🌐</div>
+                    <h4 style="font-weight: 600; margin-bottom: 0.5rem;">HTML & CSS</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Semantic markup & modern styling</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">⚡</div>
+                    <h4 style="font-weight: 600; margin-bottom: 0.5rem;">JavaScript</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Interactive web experiences</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🐍</div>
+                    <h4 style="font-weight: 600; margin-bottom: 0.5rem;">Django</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Backend development & APIs</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🗄️</div>
+                    <h4 style="font-weight: 600; margin-bottom: 0.5rem;">PostgreSQL</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Database design & optimization</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🎨</div>
+                    <h4 style="font-weight: 600; margin-bottom: 0.5rem;">Web Design</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">UI/UX & visual design</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🔧</div>
+                    <h4 style="font-weight: 600; margin-bottom: 0.5rem;">Git & GitHub</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Version control & collaboration</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🔒</div>
+                    <h4 style="font-weight: 600; margin-bottom: 0.5rem;">Cybersecurity</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Learning security fundamentals</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🐧</div>
+                    <h4 style="font-weight: 600; margin-bottom: 0.5rem;">Linux</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Command line & system admin</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🔍</div>
+                    <h4 style="font-weight: 600; margin-bottom: 0.5rem;">Penetration Testing</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Exploring ethical hacking</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+        <h2 style="font-size: 3rem; font-weight: 700; margin-bottom: 3rem; text-align: center;">
+            Featured <span class="gradient-text">Projects</span>
+        </h2>
+
+        <div class="grid-2">
+            <div class="project-card">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">🌿</div>
+                <h3 style="font-size: 1.8rem; font-weight: 600; margin-bottom: 1rem;">Cistancheous</h3>
+                <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.5rem; flex: 1;">
+                    Co-founded and built a health & wellness startup, managing product branding, packaging design, and digital marketing strategy. Led the entire brand development process from concept to market launch.
+                </p>
+                <div style="margin-bottom: 1.5rem;">
+                    <span class="tech-tag">Branding</span>
+                    <span class="tech-tag">Marketing</span>
+                    <span class="tech-tag">Product Development</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">🐍</div>
+                <h3 style="font-size: 1.8rem; font-weight: 600; margin-bottom: 1rem;">Django Web Applications</h3>
+                <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.5rem; flex: 1;">
+                    Developed dynamic web applications using Django framework, implementing backend logic, database management, and RESTful APIs. Built scalable solutions with clean architecture and best practices.
+                </p>
+                <div style="margin-bottom: 1.5rem;">
+                    <span class="tech-tag">Django</span>
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">PostgreSQL</span>
+                    <span class="tech-tag">HTML/CSS</span>
+                </div>
+                <a href="https://github.com/abdullahcoded" class="btn-primary" style="display: inline-block;" target="_blank">View Project →</a>
+            </div>
+
+            <div class="project-card">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">🎨</div>
+                <h3 style="font-size: 1.8rem; font-weight: 600; margin-bottom: 1rem;">Social Media Design Portfolio</h3>
+                <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.5rem; flex: 1;">
+                    Created engaging social media graphics and brand identities for multiple clients, focusing on modern aesthetics and brand consistency. Delivered high-quality designs that increased engagement and brand recognition.
+                </p>
+                <div style="margin-bottom: 1.5rem;">
+                    <span class="tech-tag">Design</span>
+                    <span class="tech-tag">Branding</span>
+                    <span class="tech-tag">Social Media</span>
+                </div>
+                <a href="#" class="btn-primary" style="display: inline-block;">View Project →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Current Focus Section -->
+    <section id="focus" class="section">
+        <h2 style="font-size: 3rem; font-weight: 700; margin-bottom: 3rem; text-align: center;">
+            Current <span class="gradient-text">Focus</span>
+        </h2>
+
+        <div style="max-width: 900px; margin: 0 auto;">
+            <!-- Tech Stack Visualization -->
+
+
+            <!-- Cybersecurity Learning Path -->
+            <div style="margin-bottom: 3rem;">
+                <h3 style="font-size: 2rem; font-weight: 600; margin-bottom: 2rem; text-align: center;">
+                    <span class="cyber-text">🔐 Cybersecurity Learning Path</span>
+                </h3>
+                
+                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <div class="learning-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <h4 style="font-weight: 600; font-size: 1.2rem;">Network Security Fundamentals</h4>
+                            <span class="cyber-text" style="font-weight: 600;">In Progress</span>
+                        </div>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.6;">
+                            Learning about network protocols, firewalls, VPNs, and how to secure network infrastructure. Understanding TCP/IP, DNS, and common network vulnerabilities.
+                        </p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="learning-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <h4 style="font-weight: 600; font-size: 1.2rem;">Web Application Security</h4>
+                            <span class="cyber-text" style="font-weight: 600;">In Progress</span>
+                        </div>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.6;">
+                            Exploring OWASP Top 10 vulnerabilities, SQL injection, XSS, CSRF, and how to build secure web applications. Practicing on platforms like HackTheBox and TryHackMe.
+                        </p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 50%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="learning-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <h4 style="font-weight: 600; font-size: 1.2rem;">Ethical Hacking & Penetration Testing</h4>
+                            <span class="cyber-text" style="font-weight: 600;">Learning</span>
+                        </div>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.6;">
+                            Getting hands-on with tools like Kali Linux, Metasploit, Burp Suite, and Nmap. Learning reconnaissance, exploitation techniques, and responsible disclosure practices.
+                        </p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 35%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="learning-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <h4 style="font-weight: 600; font-size: 1.2rem;">Cryptography & Secure Coding</h4>
+                            <span class="cyber-text" style="font-weight: 600;">Planned</span>
+                        </div>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.6;">
+                            Planning to dive into encryption algorithms, hashing, digital signatures, and implementing secure authentication systems in my Django projects.
+                        </p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 15%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Terminal-style quote -->
+            <div class="code-block" style="margin-top: 3rem;">
+                <div class="typing-animation" style="width: auto; border: none;">
+                    "Security is not a product, but a process. Learning to build and break systems makes me a better developer."
+                </div>
+                <div style="width: auto; border: none;">
+"Open to Hiring."                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Thoughts & Ideas Section 
+    <section id="blog" class="section">
+        <h2 style="font-size: 3rem; font-weight: 700; margin-bottom: 3rem; text-align: center;">
+            Thoughts & <span class="gradient-text">Ideas</span>
+        </h2>
+
+        <div class="grid-3">
+            <div class="blog-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; color: var(--text-secondary); font-size: 0.85rem;">
+                    <span>📅 Dec 2024</span>
+                    <span>⏱️ 5 min read</span>
+                </div>
+                <h3 style="font-size: 1.4rem; font-weight: 600; margin-bottom: 1rem;">Building E-commerce Stores as a Student Developer</h3>
+                <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+                    My experience managing Shopify stores while studying computer science, and the lessons learned from balancing academics with real client work...
+                </p>
+                <a href="#" style="color: var(--accent-cyan); text-decoration: none; font-weight: 600;">Read More →</a>
+            </div>
+
+            <div class="blog-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; color: var(--text-secondary); font-size: 0.85rem;">
+                    <span>📅 Nov 2024</span>
+                    <span>⏱️ 7 min read</span>
+                </div>
+                <h3 style="font-size: 1.4rem; font-weight: 600; margin-bottom: 1rem;">From Code to Commerce: My Entrepreneurial Journey</h3>
+                <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+                    How co-founding a startup taught me more about business, product development, and customer needs than any textbook could...
+                </p>
+                <a href="#" style="color: var(--accent-cyan); text-decoration: none; font-weight: 600;">Read More →</a>
+            </div>
+
+            <div class="blog-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; color: var(--text-secondary); font-size: 0.85rem;">
+                    <span>📅 Oct 2024</span>
+                    <span>⏱️ 4 min read</span>
+                </div>
+                <h3 style="font-size: 1.4rem; font-weight: 600; margin-bottom: 1rem;">Essential Tools for Modern Web Development</h3>
+                <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+                    A curated list of tools, frameworks, and resources that have helped me build better websites and applications faster...
+                </p>
+                <a href="#" style="color: var(--accent-cyan); text-decoration: none; font-weight: 600;">Read More →</a>
+            </div>
+        </div>
+    </section>
+-->
+
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <h2 style="font-size: 3rem; font-weight: 700; margin-bottom: 3rem; text-align: center;">
+            Get In <span class="gradient-text">Touch</span>
+        </h2>
+
+        <div style="max-width: 700px; margin: 0 auto;">
+            <div class="glass-card">
+                <p style="text-align: center; color: var(--text-secondary); margin-bottom: 2rem; font-size: 1.1rem;">
+                    Have a project in mind or just want to chat? Feel free to reach out!
+                </p>
+
+                <div class="social-links">
+                    <a href="/cdn-cgi/l/email-protection#324b5d47401c575f535b5e72574a535f425e571c515d5f" class="social-link" title="Email">
+                        📧
+                    </a>
+                    <a href="https://github.com/yourusername" target="_blank" class="social-link" title="GitHub">
+                        🐙
+                    </a>
+                    <a href="https://linkedin.com/in/yourprofile" target="_blank" class="social-link" title="LinkedIn">
+                        💼
+                    </a>
+                  
+                </div>
+
+                <form class="contact-form" style="margin-top: 2rem;"  action="https://formspree.io/f/myknrwrb"
+  method="POST">
+                    <input type="text" placeholder="Your Name" name="name" required>
+                    <input type="email" placeholder="Your Email" required name="email">
+                    <textarea rows="5" placeholder="Your Message" required  name="message"></textarea>
+                    <button type="submit" class="btn-primary" style="width: 100%;">Send Message ✉️</button>
+                </form>
+            </div>
+            </a>
+        </div>
+    </section>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: `0px 0px -100px 0px`
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add(`visible`);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll(`.section`).forEach(section => {
+            observer.observe(section);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll(`a[href^="#"]`).forEach(anchor => {
+            anchor.addEventListener(`click`, function(e) {
+                const href = this.getAttribute(`href`);
+                if (href !== `#`) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: `smooth`,
+                            block: `start`
+                        });
+                    }
+                }
+            });
+        });
+
+        // Form submission handler
+       // Form submission handler (Updated for Formspree AJAX)
+document.querySelector(`.contact-form`).addEventListener(`submit`, function(e) {
+    e.preventDefault(); // Keep this to prevent the page redirect
+    
+    const form = this;
+    const button = form.querySelector(`button[type="submit"]`);
+    const originalText = button.textContent;
+    
+    // Change button state
+    button.textContent = `Sending... ⏳`;
+    button.disabled = true;
+
+    // Send the data to Formspree in the background
+    fetch(form.action, {
+        method: form.method,
+        body: new FormData(form),
+        headers: {
+            'Accept': 'application/json'
+        }
+    }).then(response => {
+        if (response.ok) {
+            // Success!
+            button.textContent = `Message Sent! ✅`;
+            form.reset();
+        } else {
+            // Formspree returned an error
+            response.json().then(data => {
+                if (Object.hasOwn(data, 'errors')) {
+                    button.textContent = data.errors.map(error => error.message).join(", ");
+                } else {
+                    button.textContent = `Oops! There was a problem.`;
+                }
+            })
+        }
+    }).catch(error => {
+        // Network error
+        button.textContent = `Oops! Network error.`;
+    }).finally(() => {
+        // Reset button after 2 seconds no matter what happened
+        setTimeout(() => {
+            button.textContent = originalText;
+            button.disabled = false;
+        }, 2000);
+    });
+});
+
+        // Parallax effect for gradient background
+        let scrollY = 0;
+        window.addEventListener(`scroll`, () => {
+            scrollY = window.scrollY;
+            document.querySelector(`.gradient-bg`).style.transform = `translateY(${scrollY * 0.5}px)`;
+        });
+
+        // Matrix rain effect
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+
+        for (let i = 0; i < columns; i++) {
+            drops[i] = Math.random() * -100;
+        }
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#00ff88';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = chars[Math.floor(Math.random() * chars.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 50);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+
+    </script>
+
+    <script src="https://cdn.kuse.ai/sdk.prd.js"></script>
+</body>
+</html>
